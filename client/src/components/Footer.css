@@ -1,0 +1,125 @@
+.footer {
+    background: var(--primary);
+    color: var(--lavender-100);
+    padding-top: 40px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.2fr 1fr;
+    gap: 30px;
+    padding-bottom: 30px;
+}
+
+.footer-logo {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: var(--white);
+}
+
+.footer-logo span {
+    font-family: var(--font-script);
+    font-size: 2.4rem;
+    font-weight: 400;
+}
+
+.footer-logo em {
+    font-family: var(--font-script);
+    font-weight: 400;
+}
+
+.footer-brand p {
+    font-size: 0.85rem;
+    margin-top: 6px;
+}
+
+.footer h4 {
+    color: var(--white);
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+.footer ul {
+    list-style: none;
+}
+
+.footer li {
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+}
+
+.footer li a:hover {
+    color: var(--white);
+    text-decoration: underline;
+}
+
+.footer-contact li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.social {
+    display: flex;
+    gap: 10px;
+}
+
+.social a {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--white);
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.social a:hover {
+    background: var(--white);
+    color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.8rem;
+}
+
+.footer-bottom button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--white);
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.footer-bottom button:hover {
+    background: var(--white);
+    color: var(--primary);
+}
+
+@media (max-width: 800px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
