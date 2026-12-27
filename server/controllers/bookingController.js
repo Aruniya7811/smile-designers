@@ -1,9 +1,25 @@
 const Booking = require('../models/Booking');
+const Course = require('../models/Course');
 
 // Create booking (anyone can book a class)
 const createBooking = async (req, res) => {
     try {
         const { course, name, phone, email, preferredDate } = req.body;
+
+        const courseDoc = await Course.findById(course);
+        if (!courseDoc) {
+            return res.status(404).json({ message: 'Course not found' });
+        }
+
+        // Seats limit irundha, full aana booking edukkaadhu
+        if (courseDoc.seats > 0) {
+            const taken = await Booking.countDocuments({ course });
+            if (taken >= courseDoc.seats) {
+                return res.status(400).json({
+                    message: 'Sorry, this course is full. Please contact us for the next batch.',
+                });
+            }
+        }
 
         const booking = await Booking.create({
             course,

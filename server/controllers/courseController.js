@@ -1,10 +1,26 @@
 const Course = require('../models/Course');
+const Booking = require('../models/Booking');
+
+// Ovvoru course ku booked count + seatsLeft add pannum
+const withSeats = async (courses) => {
+    const counts = await Booking.aggregate([
+        { $group: { _id: '$course', count: { $sum: 1 } } },
+    ]);
+    const booked = new Map(counts.map((c) => [String(c._id), c.count]));
+
+    return courses.map((course) => {
+        const data = course.toObject();
+        data.booked = booked.get(String(course._id)) || 0;
+        data.seatsLeft = data.seats > 0 ? Math.max(data.seats - data.booked, 0) : null;
+        return data;
+    });
+};
 
 // Get all courses
 const getCourses = async (req, res) => {
     try {
         const courses = await Course.find({}).sort({ createdAt: -1 });
-        res.json(courses);
+        res.json(await withSeats(courses));
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
@@ -15,7 +31,8 @@ const getCourseById = async (req, res) => {
     try {
         const course = await Course.findById(req.params.id);
         if (course) {
-            res.json(course);
+            const [data] = await withSeats([course]);
+            res.json(data);
         } else {
             res.status(404).json({ message: 'Course not found' });
         }
@@ -27,7 +44,7 @@ const getCourseById = async (req, res) => {
 // Create course (admin only)
 const createCourse = async (req, res) => {
     try {
-        const { name, description, duration, fee, mode } = req.body;
+        const { name, description, duration, fee, mode, seats, batchInfo } = req.body;
 
         const course = await Course.create({
             name,
@@ -35,7 +52,9 @@ const createCourse = async (req, res) => {
             duration,
             fee,
             mode,
-            image: req.file ? `/uploads/${req.file.filename}` : undefined,
+            seats: Number(seats) || 0,
+            batchInfo,
+            image: req.file ? req.file.path : undefined,
         });
 
         res.status(201).json(course);
@@ -47,7 +66,7 @@ const createCourse = async (req, res) => {
 // Update course (admin only)
 const updateCourse = async (req, res) => {
     try {
-        const { name, description, duration, fee, mode } = req.body;
+        const { name, description, duration, fee, mode, seats, batchInfo } = req.body;
 
         const course = await Course.findById(req.params.id);
         if (!course) {
@@ -60,8 +79,11 @@ const updateCourse = async (req, res) => {
         course.fee = fee || course.fee;
         course.mode = mode || course.mode;
 
+        if (seats !== undefined) course.seats = Number(seats) || 0;
+        if (batchInfo !== undefined) course.batchInfo = batchInfo;
+
         if (req.file) {
-            course.image = `/uploads/${req.file.filename}`;
+            course.image = req.file.path;
         }
 
         const updatedCourse = await course.save();

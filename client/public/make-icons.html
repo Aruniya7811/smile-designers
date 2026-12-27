@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Smile Designer icon maker</title>
+</head>
+
+<body style="font-family: Arial, sans-serif; padding: 24px">
+    <h2>Smile Designer icon maker</h2>
+    <p>Rendu buttons um click panni, PNG files download pannunga.</p>
+    <canvas id="preview" width="256" height="256" style="border-radius: 28px"></canvas>
+    <br /><br />
+    <button onclick="save(192)">Download icon-192.png</button>
+    <button onclick="save(512)">Download icon-512.png</button>
+
+    <script>
+        function draw(size) {
+            const c = document.createElement('canvas');
+            c.width = size;
+            c.height = size;
+            const x = c.getContext('2d');
+
+            const g = x.createLinearGradient(0, 0, size, size);
+            g.addColorStop(0, '#8e63c7');
+            g.addColorStop(1, '#4f2c7c');
+            x.fillStyle = g;
+            x.fillRect(0, 0, size, size);
+
+            x.fillStyle = '#ffffff';
+            x.textAlign = 'center';
+            x.font = 'bold ' + size * 0.4 + 'px Georgia, "Times New Roman", serif';
+            x.fillText('SD', size / 2, size * 0.58);
+
+            x.strokeStyle = '#e2d3f5';
+            x.lineWidth = size * 0.045;
+            x.lineCap = 'round';
+            x.beginPath();
+            x.moveTo(size * 0.34, size * 0.72);
+            x.quadraticCurveTo(size * 0.5, size * 0.84, size * 0.66, size * 0.72);
+            x.stroke();
+            return c;
+        }
+
+        const p = document.getElementById('preview');
+        p.getContext('2d').drawImage(draw(256), 0, 0);
+
+        function save(size) {
+            const a = document.createElement('a');
+            a.download = 'icon-' + size + '.png';
+            a.href = draw(size).toDataURL('image/png');
+            a.click();
+        }
+    </script>
+</body>
+
+</html>

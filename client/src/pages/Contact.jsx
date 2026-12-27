@@ -3,13 +3,37 @@ import { motion } from 'framer-motion';
 import { FiPhone, FiMail, FiMapPin, FiSend } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import API from '../api';
-import { WHATSAPP_NUMBER } from '../config';
+import {
+    WHATSAPP_NUMBER,
+    PHONE_DISPLAY,
+    PHONE_LINK,
+    BUSINESS_EMAIL,
+    BUSINESS_ADDRESS,
+    MAP_LINK,
+} from '../config';
 import './Pages.css';
 import './Cart.css';
 import './Auth.css';
 import './Contact.css';
 
 const emptyForm = { name: '', email: '', phone: '', message: '' };
+
+const infoCards = [
+    { icon: <FiPhone />, title: 'Phone', text: PHONE_DISPLAY, href: PHONE_LINK },
+    {
+        icon: <FiMail />,
+        title: 'Email',
+        text: BUSINESS_EMAIL,
+        href: `mailto:${BUSINESS_EMAIL}`,
+    },
+    {
+        icon: <FiMapPin />,
+        title: 'Visit Us',
+        text: BUSINESS_ADDRESS,
+        href: MAP_LINK,
+        external: true,
+    },
+];
 
 export default function Contact() {
     const [form, setForm] = useState(emptyForm);
@@ -37,12 +61,6 @@ export default function Contact() {
         }
     };
 
-    const infoCards = [
-        { icon: <FiPhone />, title: 'Phone', text: '+91 89038 45675' },
-        { icon: <FiMail />, title: 'Email', text: 'smiledesigner@gmail.com' },
-        { icon: <FiMapPin />, title: 'Location', text: 'Tamil Nadu, India' },
-    ];
-
     return (
         <>
             <motion.section
@@ -60,9 +78,12 @@ export default function Contact() {
                     <div className="contact-layout">
                         <div>
                             {infoCards.map((c, i) => (
-                                <motion.div
+                                <motion.a
                                     key={c.title}
                                     className="info-card"
+                                    href={c.href}
+                                    target={c.external ? '_blank' : undefined}
+                                    rel={c.external ? 'noreferrer' : undefined}
                                     initial={{ opacity: 0, x: -40 }}
                                     animate={{ opacity: 1, x: 0 }}
                                     transition={{ duration: 0.5, delay: i * 0.12 }}
@@ -72,12 +93,14 @@ export default function Contact() {
                                         <h4>{c.title}</h4>
                                         <p>{c.text}</p>
                                     </div>
-                                </motion.div>
+                                </motion.a>
                             ))}
 
                             <motion.a
                                 className="btn btn-primary btn-block"
-                                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi, I would like to know more about your classes and products.')}`}
+                                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                                    'Hi, I would like to know more about your classes and products.'
+                                )}`}
                                 target="_blank"
                                 rel="noreferrer"
                                 initial={{ opacity: 0, y: 20 }}

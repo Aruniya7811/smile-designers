@@ -54,6 +54,17 @@ const courseFields = [
         required: true,
         options: ['Online / Offline', 'Online', 'Offline'],
     },
+    {
+        name: 'seats',
+        label: 'Total seats (0 = unlimited)',
+        type: 'number',
+        defaultValue: 0,
+    },
+    {
+        name: 'batchInfo',
+        label: 'Batch info',
+        placeholder: 'e.g. Morning batch, 10 AM to 12 PM',
+    },
     { name: 'description', label: 'Description', type: 'textarea' },
 ];
 
@@ -62,6 +73,10 @@ const courseColumns = [
     { label: 'Duration', render: (i) => i.duration },
     { label: 'Fee', render: (i) => `₹${i.fee}` },
     { label: 'Mode', render: (i) => i.mode },
+    {
+        label: 'Seats',
+        render: (i) => (i.seats > 0 ? `${i.booked || 0} / ${i.seats} booked` : 'Unlimited'),
+    },
 ];
 
 const workFields = [

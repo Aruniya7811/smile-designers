@@ -8,6 +8,7 @@ import AnnouncementBar from './components/AnnouncementBar';
 import HomeExtras from './components/HomeExtras';
 import PaymentNotice from './components/PaymentNotice';
 import DeveloperCredit from './components/DeveloperCredit';
+import InstallPrompt from './components/InstallPrompt';
 import Home from './pages/Home';
 import Products from './pages/Products';
 import Courses from './pages/Courses';
@@ -89,6 +90,7 @@ export default function App() {
       <Footer />
       <DeveloperCredit variant="strip" />
       <FloatingWhatsApp />
+      <InstallPrompt />
     </>
   );
 }
