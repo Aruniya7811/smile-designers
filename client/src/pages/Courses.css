@@ -1,0 +1,22 @@
+.seat-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--primary-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+.seat-badge.low {
+  background: #fff4e0;
+  color: #8a5a00;
+}
+
+.seat-badge.full {
+  background: #fdecee;
+  color: #b3261e;
+}
