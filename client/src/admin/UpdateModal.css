@@ -1,0 +1,61 @@
+.um-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(40, 20, 70, 0.7);
+}
+
+.um-box {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 26px 24px;
+    border-radius: 20px;
+    background: var(--white);
+}
+
+.um-box h3 {
+    margin-bottom: 4px;
+    padding-right: 34px;
+    font-family: var(--font-heading);
+    color: var(--primary);
+}
+
+.um-hint {
+    margin-bottom: 16px;
+    font-size: 0.82rem;
+    color: var(--text-light);
+}
+
+.um-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: var(--lavender-100);
+    color: var(--primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.action-btn.wa {
+    background: #e6f9ee;
+    color: #128c4a;
+}
+
+.action-btn.wa:hover {
+    background: #25d366;
+    color: #ffffff;
+}

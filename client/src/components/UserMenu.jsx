@@ -44,6 +44,9 @@ export default function UserMenu() {
                     <Link to="/my-orders" onClick={() => setOpen(false)}>
                         My Orders
                     </Link>
+                    <Link to="/my-bookings" onClick={() => setOpen(false)}>
+                        My Bookings
+                    </Link>
                     {user.role === 'admin' && (
                         <Link to="/admin" onClick={() => setOpen(false)}>
                             Admin Panel

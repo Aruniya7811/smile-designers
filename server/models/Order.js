@@ -42,6 +42,17 @@ const orderSchema = new mongoose.Schema({
         enum: ['Pending', 'Verified', 'Shipped', 'Delivered'],
         default: 'Pending',
     },
+    // Tracking details
+    courier: { type: String },
+    trackingId: { type: String },
+    trackingUrl: { type: String },
+    timeline: [
+        {
+            status: String,
+            note: String,
+            at: { type: Date, default: Date.now },
+        },
+    ],
 }, { timestamps: true });
 
 module.exports = mongoose.model('Order', orderSchema);

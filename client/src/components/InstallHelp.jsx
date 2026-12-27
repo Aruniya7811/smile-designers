@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiX } from 'react-icons/fi';
 import './InstallButton.css';
 
-const getSteps = () => {
+const getInfo = () => {
     const ua = navigator.userAgent;
     const ios =
         /iPad|iPhone|iPod/.test(ua) ||
@@ -19,6 +19,7 @@ const getSteps = () => {
                 'Scroll down and tap "Add to Home Screen"',
                 'Tap Add',
             ],
+            note: 'Already added? Open Smile Designer from your home screen.',
         };
     }
 
@@ -31,6 +32,7 @@ const getSteps = () => {
                 'Tap "Install app" or "Add to Home screen"',
                 'Tap Install',
             ],
+            note: 'Already installed? Open Smile Designer from your home screen or app drawer.',
         };
     }
 
@@ -41,11 +43,12 @@ const getSteps = () => {
             'Click the install icon at the right end of the address bar',
             'Click Install',
         ],
+        note: 'Already installed? Click "Open in app" in the address bar, or open it from the Start menu. To install again, uninstall the app first, then reload this page.',
     };
 };
 
 export default function InstallHelp({ open, onClose }) {
-    const info = open ? getSteps() : null;
+    const info = open ? getInfo() : null;
 
     return createPortal(
         <AnimatePresence>
@@ -73,6 +76,18 @@ export default function InstallHelp({ open, onClose }) {
                                 <li key={s}>{s}</li>
                             ))}
                         </ol>
+                        <p
+                            style={{
+                                marginBottom: 16,
+                                padding: '10px 14px',
+                                borderRadius: 12,
+                                background: 'var(--lavender-100)',
+                                fontSize: '0.85rem',
+                                color: 'var(--primary-dark)',
+                            }}
+                        >
+                            {info.note}
+                        </p>
                         <button className="btn btn-primary" onClick={onClose}>
                             Got it
                         </button>

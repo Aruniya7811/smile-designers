@@ -1,23 +1,40 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
+const getUserFromRequest = async (req) => {
+    const header = req.headers.authorization;
+    if (!header || !header.startsWith('Bearer')) return null;
+
+    const token = header.split(' ')[1];
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    return User.findById(decoded.id).select('-password');
+};
+
 const protect = async (req, res, next) => {
-    let token;
-
-    if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
-        try {
-            token = req.headers.authorization.split(' ')[1];
-            const decoded = jwt.verify(token, process.env.JWT_SECRET);
-            req.user = await User.findById(decoded.id).select('-password');
-            next();
-        } catch (error) {
-            res.status(401).json({ message: 'Not authorized, token failed' });
-        }
+    let user;
+    try {
+        user = await getUserFromRequest(req);
+    } catch (error) {
+        return res.status(401).json({ message: 'Not authorized, token failed' });
     }
 
-    if (!token) {
-        res.status(401).json({ message: 'Not authorized, no token' });
+    if (!user) {
+        return res.status(401).json({ message: 'Not authorized, no token' });
     }
+
+    req.user = user;
+    next();
+};
+
+// Login panni irundha user ah set pannum, illana guest ah vitturum
+const optionalAuth = async (req, res, next) => {
+    try {
+        const user = await getUserFromRequest(req);
+        if (user) req.user = user;
+    } catch (error) {
+        // Token thappa irundha guest ah treat pannum
+    }
+    next();
 };
 
 const admin = (req, res, next) => {
@@ -28,4 +45,4 @@ const admin = (req, res, next) => {
     }
 };
 
-module.exports = { protect, admin };
+module.exports = { protect, optionalAuth, admin };

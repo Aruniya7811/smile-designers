@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiPackage, FiCheck } from 'react-icons/fi';
+import { FiPackage, FiCheck, FiTruck } from 'react-icons/fi';
 import API, { imageUrl } from '../api';
 import { useAuth } from '../context/AuthContext';
 import './Pages.css';
 import './Cart.css';
 import './MyOrders.css';
+import './Tracking.css';
 
 const steps = ['Pending', 'Verified', 'Shipped', 'Delivered'];
 
@@ -46,6 +47,15 @@ export default function MyOrders() {
 
             <section className="page-body">
                 <div className="container">
+                    <div className="my-tabs">
+                        <Link to="/my-orders" className="my-tab active">
+                            My Orders
+                        </Link>
+                        <Link to="/my-bookings" className="my-tab">
+                            My Bookings
+                        </Link>
+                    </div>
+
                     {loading ? (
                         <p className="empty-text">Loading your orders...</p>
                     ) : orders.length === 0 ? (
@@ -60,6 +70,9 @@ export default function MyOrders() {
                     ) : (
                         orders.map((o, idx) => {
                             const current = steps.indexOf(o.status);
+                            const hasTracking = o.courier || o.trackingId || o.trackingUrl;
+                            const safeLink = o.trackingUrl && /^https?:\/\//i.test(o.trackingUrl);
+
                             return (
                                 <motion.div
                                     key={o._id}
@@ -97,6 +110,41 @@ export default function MyOrders() {
                                             </div>
                                         ))}
                                     </div>
+
+                                    {hasTracking && (
+                                        <div className="track-box">
+                                            <FiTruck />
+                                            <div className="track-info">
+                                                <strong>{o.courier || 'Courier'}</strong>
+                                                {o.trackingId && <span>Tracking ID: {o.trackingId}</span>}
+                                            </div>
+                                            {safeLink && (
+                                                <a
+                                                    className="btn btn-outline track-link"
+                                                    href={o.trackingUrl}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                >
+                                                    Track package
+                                                </a>
+                                            )}
+                                        </div>
+                                    )}
+
+                                    {o.timeline && o.timeline.length > 0 && (
+                                        <div className="timeline">
+                                            {[...o.timeline].reverse().map((t, i) => (
+                                                <div className="tl-item" key={i}>
+                                                    <span className="tl-dot" />
+                                                    <div>
+                                                        <strong>{t.status}</strong>
+                                                        <small>{new Date(t.at).toLocaleString()}</small>
+                                                        {t.note && <p>{t.note}</p>}
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
 
                                     {o.products.map((p, i) => (
                                         <div className="order-item" key={i}>

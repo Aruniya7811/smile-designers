@@ -111,6 +111,9 @@ export default function Navbar() {
               {searchOpen ? <FiX /> : <FiSearch />}
             </button>
             <div className="hide-mobile">
+              <InstallButton variant="icon" />
+            </div>
+            <div className="hide-mobile">
               <UserMenu />
             </div>
             <Link to="/cart" className="icon-btn cart-btn" aria-label="Cart" onClick={closeAll}>

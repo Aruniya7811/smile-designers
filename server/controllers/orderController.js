@@ -1,4 +1,14 @@
 const Order = require('../models/Order');
+const { createNotification } = require('./notificationController');
+
+const STATUSES = ['Pending', 'Verified', 'Shipped', 'Delivered'];
+
+const statusMessages = {
+    Pending: 'Your order is waiting for payment verification.',
+    Verified: 'Your payment is verified. We are preparing your order.',
+    Shipped: 'Your order is on the way!',
+    Delivered: 'Your order has been delivered. Thank you for shopping with us!',
+};
 
 // Create order (logged-in user)
 const createOrder = async (req, res) => {
@@ -22,6 +32,7 @@ const createOrder = async (req, res) => {
             phone,
             address,
             paymentScreenshot: req.file ? req.file.path : undefined,
+            timeline: [{ status: 'Pending', note: 'Order placed. Waiting for payment verification.' }],
         });
 
         res.status(201).json(order);
@@ -55,17 +66,57 @@ const getAllOrders = async (req, res) => {
     }
 };
 
-// Update order status (admin only)
+// Update status + tracking details (admin only). Customer ku notification save aagum
 const updateOrderStatus = async (req, res) => {
     try {
+        const { status, courier, trackingId, trackingUrl, note } = req.body;
+
+        if (status && !STATUSES.includes(status)) {
+            return res.status(400).json({ message: 'Invalid status' });
+        }
+
         const order = await Order.findById(req.params.id);
         if (!order) {
             return res.status(404).json({ message: 'Order not found' });
         }
 
-        order.status = req.body.status || order.status;
-        const updatedOrder = await order.save();
-        res.json(updatedOrder);
+        const cleanNote = (note || '').trim();
+        const statusChanged = Boolean(status) && status !== order.status;
+        const trackingChanged =
+            (courier !== undefined && courier.trim() !== (order.courier || '')) ||
+            (trackingId !== undefined && trackingId.trim() !== (order.trackingId || '')) ||
+            (trackingUrl !== undefined && trackingUrl.trim() !== (order.trackingUrl || ''));
+
+        if (courier !== undefined) order.courier = courier.trim();
+        if (trackingId !== undefined) order.trackingId = trackingId.trim();
+        if (trackingUrl !== undefined) order.trackingUrl = trackingUrl.trim();
+        if (statusChanged) order.status = status;
+
+        if (statusChanged || trackingChanged || cleanNote) {
+            const text =
+                cleanNote ||
+                (statusChanged ? statusMessages[order.status] : 'Tracking details updated.');
+
+            order.timeline.push({ status: order.status, note: text });
+            await order.save();
+
+            const parts = [text];
+            if (order.courier || order.trackingId) {
+                parts.push(`Courier: ${order.courier || '-'} | Tracking ID: ${order.trackingId || '-'}`);
+            }
+
+            await createNotification({
+                user: order.user,
+                title: `Order ${order._id.toString().slice(-6).toUpperCase()}: ${order.status}`,
+                message: parts.join(' '),
+                link: '/my-orders',
+                type: 'order',
+            });
+        } else {
+            await order.save();
+        }
+
+        res.json(order);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }

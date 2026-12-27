@@ -20,6 +20,7 @@ import Register from './pages/Register';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import MyOrders from './pages/MyOrders';
+import MyBookings from './pages/MyBookings';
 import Admin from './pages/Admin';
 import NotFound from './pages/NotFound';
 
@@ -83,6 +84,7 @@ export default function App() {
             }
           />
           <Route path="/my-orders" element={<MyOrders />} />
+          <Route path="/my-bookings" element={<MyBookings />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
