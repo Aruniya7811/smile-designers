@@ -1,0 +1,33 @@
+.result-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.result-count {
+    font-size: 0.88rem;
+    color: var(--text-light);
+}
+
+.sort-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.sort-select {
+    padding: 9px 16px;
+    border: 1px solid var(--lavender-300);
+    border-radius: 999px;
+    background: var(--white);
+    font-family: inherit;
+    font-size: 0.85rem;
+    color: var(--primary);
+    outline: none;
+    cursor: pointer;
+}

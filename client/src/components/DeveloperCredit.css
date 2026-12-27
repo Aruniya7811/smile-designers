@@ -1,0 +1,151 @@
+/* FOOTER STRIP */
+.credit-strip {
+    padding: 14px 0;
+    background: var(--primary-dark);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--lavender-200);
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+.credit-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.credit-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+}
+
+.credit-line svg {
+    flex: 0 0 auto;
+    font-size: 1rem;
+}
+
+.credit-strip strong {
+    color: var(--white);
+}
+
+.credit-dot {
+    opacity: 0.5;
+}
+
+.credit-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--white);
+    font-weight: 500;
+}
+
+.credit-contact:hover {
+    text-decoration: underline;
+}
+
+.credit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #25d366;
+    color: #ffffff;
+    font-weight: 500;
+    transition: transform 0.3s ease;
+}
+
+.credit-link:hover {
+    transform: translateY(-2px);
+}
+
+/* CONTACT PAGE CARD */
+.dev-section {
+    padding: 0 0 60px;
+}
+
+.dev-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 28px;
+    border: 1.5px dashed var(--lavender-300);
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--lavender-100), var(--white));
+}
+
+.dev-icon {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 1.5rem;
+}
+
+.dev-text {
+    flex: 1;
+}
+
+.dev-text h3 {
+    margin-bottom: 4px;
+    font-family: var(--font-heading);
+    color: var(--primary);
+}
+
+.dev-text p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.dev-text strong {
+    color: var(--primary-dark);
+}
+
+.price-chip {
+    display: inline-block;
+    padding: 1px 12px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--white);
+    font-weight: 600;
+}
+
+.dev-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 8px;
+}
+
+.dev-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    color: var(--primary);
+}
+
+.dev-contact a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    .dev-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .dev-contact {
+        justify-content: center;
+    }
+}

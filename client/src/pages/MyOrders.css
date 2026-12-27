@@ -1,0 +1,150 @@
+.order-card {
+    max-width: 760px;
+    margin: 0 auto 20px;
+    padding: 22px;
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.order-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.order-top strong {
+    display: block;
+    color: var(--primary-dark);
+}
+
+.order-top small {
+    color: var(--text-light);
+}
+
+.status-pill {
+    padding: 5px 16px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.status-pill.Pending {
+    background: #fff4e0;
+    color: #8a5a00;
+}
+
+.status-pill.Verified {
+    background: #e3f2fd;
+    color: #0d47a1;
+}
+
+.status-pill.Shipped {
+    background: var(--lavender-100);
+    color: var(--primary-dark);
+}
+
+.status-pill.Delivered {
+    background: #e8f5e9;
+    color: #1b5e20;
+}
+
+.order-status-text {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    color: var(--text-light);
+}
+
+.tracker {
+    display: flex;
+    margin: 20px 0 18px;
+}
+
+.track-step {
+    position: relative;
+    flex: 1;
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--text-light);
+}
+
+.track-dot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin: 0 auto 6px;
+    border-radius: 50%;
+    background: var(--lavender-200);
+    color: var(--white);
+    font-size: 0.7rem;
+}
+
+.track-step::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: -50%;
+    width: 100%;
+    height: 3px;
+    background: var(--lavender-200);
+}
+
+.track-step:first-child::before {
+    display: none;
+}
+
+.track-step.done .track-dot,
+.track-step.current .track-dot {
+    background: var(--primary);
+}
+
+.track-step.done::before,
+.track-step.current::before {
+    background: var(--primary);
+}
+
+.track-step.current {
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--lavender-100);
+}
+
+.order-item img,
+.order-item-blank {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: var(--lavender-100);
+}
+
+.order-item-info {
+    flex: 1;
+    font-size: 0.9rem;
+}
+
+.order-item-info small {
+    display: block;
+    color: var(--text-light);
+}
+
+.order-total {
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--lavender-200);
+    text-align: right;
+    color: var(--primary-dark);
+}

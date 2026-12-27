@@ -41,6 +41,9 @@ export default function UserMenu() {
             {open && (
                 <div className="user-dropdown">
                     <p className="user-name">Hi, {user.name}</p>
+                    <Link to="/my-orders" onClick={() => setOpen(false)}>
+                        My Orders
+                    </Link>
                     {user.role === 'admin' && (
                         <Link to="/admin" onClick={() => setOpen(false)}>
                             Admin Panel

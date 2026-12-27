@@ -4,6 +4,8 @@ const CartContext = createContext();
 
 export const useCart = () => useContext(CartContext);
 
+const stockLimit = (stock) => (stock > 0 ? stock : Infinity);
+
 export function CartProvider({ children }) {
     const [items, setItems] = useState(() => {
         try {
@@ -18,14 +20,23 @@ export function CartProvider({ children }) {
         localStorage.setItem('cartItems', JSON.stringify(items));
     }, [items]);
 
-    const addToCart = (product) => {
+    const addToCart = (product, quantity = 1) => {
         setItems((prev) => {
+            const limit = stockLimit(product.stock);
             const exists = prev.find((i) => i._id === product._id);
+
             if (exists) {
                 return prev.map((i) =>
-                    i._id === product._id ? { ...i, quantity: i.quantity + 1 } : i
+                    i._id === product._id
+                        ? {
+                            ...i,
+                            stock: product.stock,
+                            quantity: Math.min(i.quantity + quantity, limit),
+                        }
+                        : i
                 );
             }
+
             return [
                 ...prev,
                 {
@@ -34,7 +45,8 @@ export function CartProvider({ children }) {
                     price: product.price,
                     image: product.image,
                     category: product.category,
-                    quantity: 1,
+                    stock: product.stock,
+                    quantity: Math.min(quantity, limit),
                 },
             ];
         });
@@ -43,7 +55,11 @@ export function CartProvider({ children }) {
     const updateQty = (id, quantity) => {
         if (quantity < 1) return;
         setItems((prev) =>
-            prev.map((i) => (i._id === id ? { ...i, quantity } : i))
+            prev.map((i) =>
+                i._id === id
+                    ? { ...i, quantity: Math.min(quantity, stockLimit(i.stock)) }
+                    : i
+            )
         );
     };
 

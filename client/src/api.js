@@ -4,7 +4,12 @@ export const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 export const imageUrl = (path) => {
     if (!path) return '';
-    if (path.startsWith('http')) return path;
+    if (path.startsWith('http')) {
+        // Cloudinary: auto format (webp/avif) + auto quality = romba light ah load aagum
+        return path.includes('res.cloudinary.com')
+            ? path.replace('/upload/', '/upload/f_auto,q_auto/')
+            : path;
+    }
     return `${BASE_URL}${path}`;
 };
 
