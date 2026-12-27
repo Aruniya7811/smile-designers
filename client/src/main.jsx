@@ -4,14 +4,25 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { CartProvider } from './context/CartContext.jsx';
+import { InstallProvider } from './context/InstallContext.jsx';
 import './index.css';
+
+// Chrome anuppura "install" event ah React load aagura munnadiye pidikkanum
+window.deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  window.deferredInstallPrompt = e;
+  window.dispatchEvent(new Event('installready'));
+});
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
         <CartProvider>
-          <App />
+          <InstallProvider>
+            <App />
+          </InstallProvider>
         </CartProvider>
       </AuthProvider>
     </BrowserRouter>

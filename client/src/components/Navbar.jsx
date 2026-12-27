@@ -12,6 +12,7 @@ import {
   FiGrid,
 } from 'react-icons/fi';
 import UserMenu from './UserMenu';
+import InstallButton from './InstallButton';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import './Navbar.css';
@@ -212,6 +213,8 @@ export default function Navbar() {
                   <FiShoppingCart /> Cart
                   <span className="ms-count">{cartCount}</span>
                 </Link>
+
+                <InstallButton variant="row" />
 
                 {user ? (
                   <>

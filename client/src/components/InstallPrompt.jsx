@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { FiX } from 'react-icons/fi';
+import { useInstall } from '../context/InstallContext';
 import './InstallPrompt.css';
 
 export default function InstallPrompt() {
     const { pathname } = useLocation();
-    const [deferred, setDeferred] = useState(null);
+    const { canInstall, installed, install } = useInstall();
     const [hidden, setHidden] = useState(() => {
         try {
             return localStorage.getItem('hideInstall') === '1';
@@ -14,28 +15,7 @@ export default function InstallPrompt() {
         }
     });
 
-    useEffect(() => {
-        const onPrompt = (e) => {
-            e.preventDefault();
-            setDeferred(e);
-        };
-        const onInstalled = () => setDeferred(null);
-
-        window.addEventListener('beforeinstallprompt', onPrompt);
-        window.addEventListener('appinstalled', onInstalled);
-        return () => {
-            window.removeEventListener('beforeinstallprompt', onPrompt);
-            window.removeEventListener('appinstalled', onInstalled);
-        };
-    }, []);
-
-    if (!deferred || hidden || pathname.startsWith('/admin')) return null;
-
-    const install = async () => {
-        deferred.prompt();
-        await deferred.userChoice;
-        setDeferred(null);
-    };
+    if (!canInstall || installed || hidden || pathname.startsWith('/admin')) return null;
 
     const dismiss = () => {
         try {

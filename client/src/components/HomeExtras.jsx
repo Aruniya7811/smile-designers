@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiShoppingBag, FiSmartphone, FiCheckCircle, FiChevronDown } from 'react-icons/fi';
+import InstallButton from './InstallButton';
+import { useInstall } from '../context/InstallContext';
 import './HomeExtras.css';
 
 const steps = [
@@ -46,6 +48,7 @@ const faqs = [
 
 export default function HomeExtras() {
     const [openIndex, setOpenIndex] = useState(0);
+    const { installed } = useInstall();
 
     return (
         <>
@@ -109,6 +112,24 @@ export default function HomeExtras() {
                     })}
                 </div>
             </section>
+
+            {!installed && (
+                <section className="hx-section hx-alt">
+                    <div className="container">
+                        <div className="hx-app">
+                            <img src="/icon-192.png" alt="" />
+                            <div>
+                                <h3>Get the Smile Designer app</h3>
+                                <p>
+                                    Add it to your home screen for quick access to classes, products and your
+                                    orders.
+                                </p>
+                            </div>
+                            <InstallButton />
+                        </div>
+                    </div>
+                </section>
+            )}
         </>
     );
 }

@@ -1,0 +1,98 @@
+.install-trigger {
+    white-space: nowrap;
+}
+
+/* HOME PAGE "GET THE APP" CARD */
+.hx-app {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 26px;
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.hx-app img {
+    width: 60px;
+    height: 60px;
+    flex: 0 0 60px;
+    border-radius: 16px;
+}
+
+.hx-app>div {
+    flex: 1;
+}
+
+.hx-app h3 {
+    font-family: var(--font-heading);
+    color: var(--primary);
+}
+
+.hx-app p {
+    font-size: 0.88rem;
+    color: var(--text-light);
+}
+
+@media (max-width: 700px) {
+    .hx-app {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* HELP POPUP */
+.ih-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 320;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(40, 20, 70, 0.7);
+}
+
+.ih-box {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 28px 24px 24px;
+    border-radius: 20px;
+    background: var(--white);
+}
+
+.ih-box h3 {
+    margin-bottom: 12px;
+    padding-right: 30px;
+    font-family: var(--font-heading);
+    color: var(--primary);
+}
+
+.ih-box ol {
+    margin-bottom: 18px;
+    padding-left: 20px;
+    font-size: 0.92rem;
+    color: var(--text);
+}
+
+.ih-box li {
+    margin-bottom: 8px;
+}
+
+.ih-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: var(--lavender-100);
+    color: var(--primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
