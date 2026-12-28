@@ -32,4 +32,4 @@ export const bookingMessage = (b) => {
   if (b.note) lines.push(b.note);
   lines.push('Thank you! - Smile Designer');
   return lines.join('\n');
-};F
+};
