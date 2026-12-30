@@ -1,0 +1,111 @@
+.toast-stack {
+    position: fixed;
+    top: 82px;
+    left: 50%;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(420px, calc(100vw - 24px));
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.app-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-left: 4px solid #2e7d32;
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: 0 12px 34px rgba(107, 63, 160, 0.28);
+}
+
+.app-toast.success {
+    border-left-color: #2e7d32;
+}
+
+.app-toast.error {
+    border-left-color: #c62828;
+}
+
+.app-toast.info {
+    border-left-color: var(--primary);
+}
+
+.app-toast-icon {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 1.3rem;
+}
+
+.app-toast.error .app-toast-icon {
+    background: #fdecee;
+    color: #c62828;
+}
+
+.app-toast.info .app-toast-icon {
+    background: var(--lavender-100);
+    color: var(--primary);
+}
+
+.app-toast-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--text-light);
+}
+
+.app-toast-text strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--primary-dark);
+}
+
+.app-toast-action {
+    margin-top: 8px;
+    padding: 7px 18px;
+    border: none;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.app-toast-action:hover {
+    background: var(--primary-dark);
+}
+
+.app-toast-close {
+    display: flex;
+    border: none;
+    background: transparent;
+    color: var(--text-light);
+    font-size: 1.15rem;
+    cursor: pointer;
+}
+
+/* Phone la, order update popup (right side) idhu mela overlap aagaama keela varum */
+@media (max-width: 700px) {
+    .toast-stack {
+        top: 76px;
+    }
+
+    body .nt-toast {
+        top: 170px;
+    }
+}

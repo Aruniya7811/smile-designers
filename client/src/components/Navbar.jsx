@@ -10,11 +10,15 @@ import {
   FiLogOut,
   FiPackage,
   FiGrid,
+  FiBell,
+  FiBookOpen,
 } from 'react-icons/fi';
 import UserMenu from './UserMenu';
 import InstallButton from './InstallButton';
+import NotificationBell from './NotificationBell';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { useNotifications } from '../context/NotificationContext';
 import './Navbar.css';
 import './NavExtras.css';
 
@@ -33,6 +37,7 @@ export default function Navbar() {
   const [query, setQuery] = useState('');
   const { cartCount } = useCart();
   const { user, logout } = useAuth();
+  const { unread } = useNotifications();
   const navigate = useNavigate();
 
   // Menu open la irukkum pothu background scroll aagakoodadhu
@@ -116,6 +121,7 @@ export default function Navbar() {
             <div className="hide-mobile">
               <UserMenu />
             </div>
+            <NotificationBell />
             <Link to="/cart" className="icon-btn cart-btn" aria-label="Cart" onClick={closeAll}>
               <FiShoppingCart />
               <span className="cart-badge">{cartCount}</span>
@@ -222,8 +228,15 @@ export default function Navbar() {
                 {user ? (
                   <>
                     <p className="ms-user">Hi, {user.name}</p>
+                    <Link to="/notifications" className="ms-row" onClick={closeAll}>
+                      <FiBell /> Notifications
+                      {unread > 0 && <span className="ms-count">{unread}</span>}
+                    </Link>
                     <Link to="/my-orders" className="ms-row" onClick={closeAll}>
                       <FiPackage /> My Orders
+                    </Link>
+                    <Link to="/my-bookings" className="ms-row" onClick={closeAll}>
+                      <FiBookOpen /> My Bookings
                     </Link>
                     {user.role === 'admin' && (
                       <Link to="/admin" className="ms-row" onClick={closeAll}>

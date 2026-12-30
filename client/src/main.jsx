@@ -2,9 +2,11 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
+import { ToastProvider } from './context/ToastContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { CartProvider } from './context/CartContext.jsx';
 import { InstallProvider } from './context/InstallContext.jsx';
+import { NotificationProvider } from './context/NotificationContext.jsx';
 import './index.css';
 
 // Chrome anuppura "install" event ah React load aagura munnadiye pidikkanum
@@ -18,13 +20,17 @@ window.addEventListener('beforeinstallprompt', (e) => {
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <AuthProvider>
-        <CartProvider>
-          <InstallProvider>
-            <App />
-          </InstallProvider>
-        </CartProvider>
-      </AuthProvider>
+      <ToastProvider>
+        <AuthProvider>
+          <CartProvider>
+            <InstallProvider>
+              <NotificationProvider>
+                <App />
+              </NotificationProvider>
+            </InstallProvider>
+          </CartProvider>
+        </AuthProvider>
+      </ToastProvider>
     </BrowserRouter>
   </StrictMode>
 );

@@ -13,6 +13,8 @@ const titles = {
     '/cart': 'Your Cart | Smile Designer',
     '/checkout': 'Checkout | Smile Designer',
     '/my-orders': 'My Orders | Smile Designer',
+    '/my-bookings': 'My Bookings | Smile Designer',
+    '/notifications': 'Notifications | Smile Designer',
     '/admin': 'Admin Panel | Smile Designer',
 };
 
